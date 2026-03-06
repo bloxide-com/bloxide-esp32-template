@@ -1,0 +1,12 @@
+[target.riscv32imc-unknown-none-elf]
+runner = "espflash flash --monitor"
+rustflags = ["-C", "link-arg=-Tlinkall.x"]
+
+[build]
+target = "riscv32imc-unknown-none-elf"
+
+[alias]
+xb    = ["build", "-Zbuild-std=core,alloc"]
+xbr   = ["build", "-Zbuild-std=core,alloc", "--release"]
+xr    = ["run",   "-Zbuild-std=core,alloc", "--release"]
+xtest = ["test",  "--target", "x86_64-unknown-linux-gnu", "-p", "led-actions", "-p", "led-blox", "--features", "std"]

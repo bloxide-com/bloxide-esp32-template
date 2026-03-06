@@ -1,0 +1,10 @@
+[package]
+name = "test-led-impl"
+version.workspace = true
+edition.workspace = true
+description = "Mock LED behavior for host-target testing — logs what the real hardware driver would do"
+
+[dependencies]
+led-actions       = { workspace = true }
+bloxide-timer     = { workspace = true }
+smart-leds-trait  = { workspace = true }

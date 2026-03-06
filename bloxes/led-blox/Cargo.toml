@@ -1,0 +1,20 @@
+[package]
+name = "led-blox"
+version.workspace = true
+edition.workspace = true
+description = "LED animation controller blox — runtime-agnostic"
+
+[features]
+std = ["bloxide-core/std", "bloxide-timer/std"]
+
+[dependencies]
+bloxide-core     = { workspace = true }
+bloxide-macros   = { workspace = true }
+bloxide-log      = { workspace = true }
+bloxide-timer    = { workspace = true }
+led-messages     = { workspace = true }
+led-actions      = { workspace = true }
+smart-leds-trait = { workspace = true }
+
+[dev-dependencies]
+test-led-impl = { workspace = true }

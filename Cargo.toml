@@ -1,0 +1,59 @@
+[workspace]
+members = [
+    "messages/led-messages",
+    "actions/led-actions",
+    "bloxes/led-blox",
+    "impl/esp32c3-led-impl",
+    "impl/test-led-impl",
+    "bin/esp32c3-demo",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+
+[workspace.dependencies]
+# ── Bloxide framework (git) ───────────────────────────────────────────────
+bloxide-core     = { git = "https://github.com/bloxide-com/bloxide", features = ["alloc"] }
+bloxide-embassy  = { git = "https://github.com/bloxide-com/bloxide" }
+bloxide-macros   = { git = "https://github.com/bloxide-com/bloxide" }
+bloxide-timer    = { path = "patches/bloxide-timer", features = ["alloc"] }
+bloxide-supervisor = { git = "https://github.com/bloxide-com/bloxide", features = ["alloc"] }
+bloxide-log      = { git = "https://github.com/bloxide-com/bloxide" }
+
+# ── Local workspace crates ────────────────────────────────────────────────
+led-messages       = { path = "messages/led-messages" }
+led-actions        = { path = "actions/led-actions" }
+led-blox           = { path = "bloxes/led-blox" }
+esp32c3-led-impl   = { path = "impl/esp32c3-led-impl" }
+test-led-impl      = { path = "impl/test-led-impl" }
+
+# ── ESP-HAL + Embassy ─────────────────────────────────────────────────────
+esp-hal            = { version = "=1.0.0", features = ["esp32c3", "unstable"] }
+esp-rtos           = { version = "0.2", features = ["esp32c3", "embassy"] }
+esp-hal-smartled2  = { version = "0.28.1" }
+esp-backtrace      = { version = "0.18", features = ["esp32c3", "panic-handler", "println"] }
+esp-println        = { version = "0.16", features = ["esp32c3", "log-04"] }
+esp-alloc          = { version = "0.7" }
+esp-bootloader-esp-idf = { version = "0.4", features = ["esp32c3"] }
+embassy-executor   = { version = "0.9" }
+embassy-time       = { version = "0.5" }
+embassy-futures    = { version = "0.1" }
+smart-leds         = { version = "0.4" }
+smart-leds-trait   = { version = "0.3", default-features = false }
+static_cell        = { version = "2" }
+log                = { version = "0.4" }
+portable-atomic    = { version = "1", default-features = false }
+
+[patch."https://github.com/bloxide-com/bloxide"]
+bloxide-timer = { path = "patches/bloxide-timer" }
+
+[profile.dev]
+opt-level = "s"
+panic = "abort"
+
+[profile.release]
+opt-level = "s"
+lto = "fat"
+panic = "abort"

@@ -1,0 +1,14 @@
+[package]
+name = "esp32c3-led-impl"
+version.workspace = true
+edition.workspace = true
+description = "Concrete LED behavior implementation wrapping RmtSmartLeds for ESP32-C3"
+
+[dependencies]
+led-actions       = { workspace = true }
+bloxide-timer     = { workspace = true }
+esp-hal           = { workspace = true }
+esp-hal-smartled2 = { workspace = true }
+smart-leds-trait  = { workspace = true }
+smart-leds        = { workspace = true }
+log               = { workspace = true }

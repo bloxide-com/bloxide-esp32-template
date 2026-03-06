@@ -1,0 +1,38 @@
+[package]
+name = "esp32c3-demo"
+version.workspace = true
+edition.workspace = true
+description = "ESP32-C3 LED animation demo using bloxide"
+
+[[bin]]
+name = "esp32c3-demo"
+path = "src/main.rs"
+
+[dependencies]
+# ── Bloxide framework ─────────────────────────────────────────────────────
+bloxide-core       = { workspace = true }
+bloxide-embassy    = { workspace = true }
+bloxide-supervisor = { workspace = true }
+bloxide-timer      = { workspace = true }
+bloxide-log        = { workspace = true }
+
+# ── Local crates ──────────────────────────────────────────────────────────
+led-messages       = { workspace = true }
+led-blox           = { workspace = true }
+esp32c3-led-impl   = { workspace = true }
+
+# ── ESP-HAL + Embassy ─────────────────────────────────────────────────────
+esp-hal              = { workspace = true }
+esp-rtos             = { workspace = true }
+esp-hal-smartled2    = { workspace = true }
+esp-backtrace        = { workspace = true }
+esp-println          = { workspace = true }
+esp-alloc            = { workspace = true }
+esp-bootloader-esp-idf = { workspace = true }
+embassy-executor     = { workspace = true }
+embassy-time         = { workspace = true }
+smart-leds-trait     = { workspace = true }
+smart-leds           = { workspace = true }
+static_cell          = { workspace = true }
+log                  = { workspace = true }
+portable-atomic      = { workspace = true }

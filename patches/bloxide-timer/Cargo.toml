@@ -1,0 +1,15 @@
+[package]
+name = "bloxide-timer"
+version = "0.1.0"
+edition = "2021"
+description = "Timer service for bloxide — messages, queue, actions, and TimerService trait"
+
+[features]
+default = ["alloc"]
+alloc = ["bloxide-core/alloc"]
+std = ["bloxide-core/std", "alloc"]
+
+[dependencies]
+bloxide-core = { git = "https://github.com/bloxide-com/bloxide" }
+bloxide-log  = { git = "https://github.com/bloxide-com/bloxide" }
+portable-atomic = { version = "1", default-features = false }
