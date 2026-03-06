@@ -36,5 +36,5 @@ cargo run --release -p esp32c3-demo
 ## Hardware
 
 - MCU: ESP32-C3
-- LED: WS2812 strip on GPIO8 (configurable)
+- LED: WS2812 strip on GPIO7 (configurable)
 - LED count: 8 (configurable constant)

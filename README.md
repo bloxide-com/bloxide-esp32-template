@@ -16,7 +16,7 @@ Modes auto-cycle every ~5 seconds. The animation runs at ~30fps, driven by the b
 
 - ESP32-C3 development board
 - WS2812 / WS2812B LED strip (8 LEDs default, configurable)
-- Data pin connected to **GPIO8** (configurable in `bin/esp32c3-demo/src/main.rs`)
+- Data pin connected to **GPIO7** (configurable in `bin/esp32c3-demo/src/main.rs`)
 
 ## Project Structure
 
@@ -47,7 +47,7 @@ Requires a nightly Rust toolchain (configured in `rust-toolchain.toml`).
 | Setting | Location | Default |
 |---|---|---|
 | LED count | `bin/esp32c3-demo/src/main.rs` (`NUM_LEDS`) | 8 |
-| GPIO pin | `bin/esp32c3-demo/src/main.rs` | GPIO8 |
+| GPIO pin | `bin/esp32c3-demo/src/main.rs` | GPIO7 |
 | Tick interval | `actions/led-actions/src/lib.rs` (`TICK_MS`) | 33ms (~30fps) |
 | Mode duration | `actions/led-actions/src/lib.rs` (`MODE_CHANGE_FRAMES`) | 150 frames (~5s) |
 
